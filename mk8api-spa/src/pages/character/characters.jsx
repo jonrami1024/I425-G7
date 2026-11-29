@@ -7,6 +7,7 @@
 
 import {useState, useEffect} from 'react';
 import useAxios from '/src/hooks/useAxios';
+import loading from "/src/assets/img/loading.gif";
 import "/src/assets/css/character.css"
 import {NavLink, Outlet} from "react-router-dom";
 
@@ -33,7 +34,6 @@ const Characters = () => {
                 <hr/>
                 <br/>
                 <p>
-                    {/* ill work on making this look more pretty - jonathan */}
                     There are 50 playable characters in Mario Kart 8 Deluxe, each with their own unique stats that
                     affect their performance on the track. <br/>
                     These stats include speed, acceleration, weight, handling, traction, and mini-turbo (hidden in
@@ -50,10 +50,11 @@ const Characters = () => {
                     <div className="container">{subHeading}</div>
                 </div>
                 <div className="main-content container">
-                    {error && <div>{error}</div>}
+                    {error && <div className="error-message">Sorry, the data could not be loaded: {error}</div>}
                     {isLoading &&
                         <div className="image-loading">
                             Please wait while data is being loaded
+                            <img src={loading} alt="Loading......"/>
                         </div>}
 
                     {characters && <div className="character-container">

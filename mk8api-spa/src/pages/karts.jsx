@@ -5,8 +5,6 @@
  * Description:
  */
 
-import React from 'react';
-
 const Karts = () => {
     return (
          <>
@@ -23,12 +21,6 @@ const Karts = () => {
                     karts.
                 </p>
             </section>
-             <section>
-                 <h2> {/* Header */} </h2>
-                 <hr/>
-                 <br/>
-                 {/*  insert code here  */}
-             </section>
 
          </>
     );

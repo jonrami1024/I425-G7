@@ -143,7 +143,43 @@ footer, .site-footer {
   color: red;
 }
 
-/* for some reason adding text align in the jsx breaks it so heres this instead*/
+/* centered text block */
 .center{
   text-align: center;
+}
+
+/* readable error message for failed requests */
+.error-message {
+  color: #b42318;
+  background-color: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin: 10px 0;
+}
+
+/* buttons on the home page */
+.home-button {
+  display: inline-block;
+  margin: 6px 8px;
+  padding: 8px 18px;
+  border-radius: 4px;
+  background-color: #212529;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.home-button:hover {
+  background-color: #e60012;
+  color: #ffffff;
+}
+
+/* loading message with the loading image */
+.image-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  color: #486581;
 }

@@ -7,6 +7,7 @@ Description:
 
 import {useEffect} from 'react';
 import useAxios from '/src/hooks/useAxios';
+import loading from "/src/assets/img/loading.gif";
 import "/src/assets/css/build.css"
 import {useParams, useOutletContext, Outlet} from "react-router-dom";
 
@@ -43,10 +44,11 @@ const Build = () => {
 
     return (
         <>
-            {error && <div>{error}</div>}
+            {error && <div className="error-message">Sorry, the data could not be loaded: {error}</div>}
             {isLoading &&
                 <div className="image-loading">
                     Please wait while data is being loaded
+                    <img src={loading} alt="Loading......"/>
                 </div>}
 
             {build && <div className="build-details">

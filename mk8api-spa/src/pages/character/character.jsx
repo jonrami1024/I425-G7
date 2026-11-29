@@ -7,6 +7,7 @@ Description:
 
 import {useEffect} from 'react';
 import useAxios from '/src/hooks/useAxios';
+import loading from "/src/assets/img/loading.gif";
 import "/src/assets/css/character.css"
 import settings from '/src/config/settings.jsx';
 import {useParams, Link, useOutletContext, Outlet} from "react-router-dom";
@@ -44,10 +45,11 @@ const Character = () => {
 
     return (
         <>
-            {error && <div>{error}</div>}
+            {error && <div className="error-message">Sorry, the data could not be loaded: {error}</div>}
             {isLoading &&
                 <div className="image-loading">
                     Please wait while data is being loaded
+                    <img src={loading} alt="Loading......"/>
                 </div>}
 
             {character && <div className="character-details">
@@ -60,6 +62,16 @@ const Character = () => {
                     <div><strong>Name:</strong> {character.name}</div>
                     <div><strong>Driver ID:</strong> {character.driver_id}</div>
                     <div><strong>Driver Group ID:</strong> {character.driver_group_id}</div>
+                    <div><strong>Stats</strong>:
+                        <Link to={`stats`}>
+                            <span>&nbsp;</span>Click here to view character's stats
+                        </Link>
+                    </div>
+                    <div><strong>Builds</strong>:
+                        <Link to={`builds`}>
+                            <span>&nbsp;</span>Click here to view builds that use this character
+                        </Link>
+                    </div>
                 </div>
             </div>}
 

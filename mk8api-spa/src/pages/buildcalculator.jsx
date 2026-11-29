@@ -5,8 +5,6 @@
  * Description:
  */
 
-import React from 'react';
-
 const Buildcalculator = () => {
     return (
          <>
@@ -21,12 +19,6 @@ const Buildcalculator = () => {
 
                 </p>
             </section>
-             <section>
-                 <h2> {/* Header */} </h2>
-                 <hr/>
-                 <br/>
-                 {/*  insert code here  */}
-             </section>
 
         </>
     );

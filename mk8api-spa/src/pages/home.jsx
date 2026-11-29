@@ -2,10 +2,10 @@
  * Author: Jonathan Ramirez-Molina
  * Date: 11/24/2026
  * File: home.jsx
- * Description:
+ * Description: home page of the MK8 API site
  */
 
-import React from 'react';
+import {Link} from "react-router-dom";
 
 const Home = () => {
     return (
@@ -19,9 +19,9 @@ const Home = () => {
                     resources related to the popular racing game, Mario Kart 8.
                 </p>
                 <p>
-                    The MK8 API contains all <a href="/driver/">driver</a>, <a href="/kart/">kart</a>, <a
-                    href="/tire/">tire</a>, and <a href="/glider/">glider</a> stats, including speed, acceleration,
-                    weight, handling, traction, and mini-turbo
+                    The MK8 API contains all <Link to="/characters">character</Link>, <Link to="/karts">kart</Link>,{" "}
+                    <Link to="/tires">tire</Link>, and <Link to="/gliders">glider</Link> stats, including speed,
+                    acceleration, weight, handling, traction, and mini-turbo.
                 </p>
             </section>
             <section className="content-box">
@@ -29,12 +29,12 @@ const Home = () => {
                 <hr/>
                 <br/>
                 <p>
-                    The MK8 Api is designed to provide developers and enthusiasts with easy access to the game's build
+                    The MK8 API is designed to provide developers and enthusiasts with easy access to the game's build
                     stats, allowing them to create their own applications, websites,
                     or tools that utilize this information.
                 </p>
                 <p>
-                    One primary example example of this would be the <a href="/build-calculator/">build calculator</a>,
+                    One primary example of this would be the <Link to="/buildcalculator">build calculator</Link>,
                     which allows users to input their desired character, kart, tire, and glider
                     combination and receive the resulting stats for that build. This can be useful for players who want
                     to optimize their builds for specific tracks or playstyles.
@@ -45,14 +45,11 @@ const Home = () => {
                 <hr/>
                 <br/>
                 <p>
-                    To get started, click the Log In Button below. If you're new, Create an account.
+                    Browse every character and their stats, or see the builds shared by the community.
                 </p>
                 <p>
-                {/* Ill work on designing a proper button -jonathan */}
-                    <a href="/login">Login</a>
-                    {/*wym jsx doesnt like br tags*/}
-                    <p></p>
-                    <a href="/create-account">Create New Account</a>
+                    <Link to="/characters" className="home-button">Browse Characters</Link>
+                    <Link to="/builds" className="home-button">View Community Builds</Link>
                 </p>
             </section>
         </>

@@ -5,8 +5,6 @@
  * Description:
  */
 
-import React from 'react';
-
 const Gliders = () => {
     return (
          <>
@@ -15,19 +13,13 @@ const Gliders = () => {
                 <hr/>
                 <br/>
                 <p>
-                    There are 14 gliders in Mario Kart 8 Deluxe, each with their own unique stats that affect their
+                    There are 15 gliders in Mario Kart 8 Deluxe, each with their own unique stats that affect their
                     performance on the track. <br/>
                     These stats include speed, acceleration, weight, handling, traction, and mini-turbo (hidden in
                     game). <br/>
 
                 </p>
             </section>
-             <section>
-                 <h2> {/* Header */} </h2>
-                 <hr/>
-                 <br/>
-                 {/*  insert code here  */}
-             </section>
 
          </>
     );

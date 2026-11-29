@@ -7,6 +7,7 @@
 
 import {useState, useEffect} from 'react';
 import useAxios from '/src/hooks/useAxios';
+import loading from "/src/assets/img/loading.gif";
 import "/src/assets/css/build.css"
 import {NavLink, Outlet, useLocation, useSearchParams} from "react-router-dom";
 import Pagination from "./pagination.jsx"
@@ -48,7 +49,6 @@ const Builds = () => {
                 <hr/>
                 <br/>
                 <p>
-                    {/* ill work on making this look more pretty - jonathan */}
                     Community made builds
                 </p>
             </section>
@@ -58,10 +58,11 @@ const Builds = () => {
                     <div className="container">{subHeading}</div>
                 </div>
                 <div className="main-content container">
-                    {error && <div>{error}</div>}
+                    {error && <div className="error-message">Sorry, the data could not be loaded: {error}</div>}
                     {isLoading &&
                         <div className="image-loading">
                             Please wait while data is being loaded
+                            <img src={loading} alt="Loading......"/>
                         </div>}
 
                     {data && <div className="build-container">

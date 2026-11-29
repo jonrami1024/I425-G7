@@ -5,8 +5,6 @@
  * Description:
  */
 
-import React from 'react';
-
 const Submitbuild = () => {
     return (
          <>
@@ -15,15 +13,8 @@ const Submitbuild = () => {
                 <hr/>
                 <br/>
                 <p>
-                    {/* ill work on making this look more pretty - jonathan */}
-                    Submit your builds here
+                    Signing in and submitting your own builds will be available soon.
                 </p>
-            </section>
-            <section>
-                <h2> {/* Header */} </h2>
-                <hr/>
-                <br/>
-            {/*  insert code here  */}
             </section>
 
         </>

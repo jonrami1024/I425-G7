@@ -9,6 +9,7 @@ import {Route} from 'react-router-dom';
 import Characters from "../pages/character/characters.jsx";
 import Character from "../pages/character/character.jsx";
 import CharacterStats from "../pages/character/CharacterStats.jsx";
+import CharacterBuilds from "../pages/character/CharacterBuilds.jsx";
 
 const CharacterRoutes = () => {
     return (
@@ -18,6 +19,7 @@ const CharacterRoutes = () => {
                 <Route path=":driverId" element={<Character/>}>
                     <Route index element={<CharacterStats/>}/>
                     <Route path="stats" element={<CharacterStats/>}/>
+                    <Route path="builds" element={<CharacterBuilds/>}/>
                 </Route>
             </Route>
         </>

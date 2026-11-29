@@ -7,6 +7,7 @@ Description:
 
 import {useEffect} from 'react';
 import useAxios from '/src/hooks/useAxios';
+import loading from "/src/assets/img/loading.gif";
 import {useParams} from "react-router-dom";
 import "/src/assets/css/build.css"
 
@@ -31,10 +32,11 @@ const BuildStats = () => {
 
     return (
         <>
-            {error && <div>{error}</div>}
+            {error && <div className="error-message">Sorry, the data could not be loaded: {error}</div>}
             {isLoading &&
                 <div className="image-loading">
                     Please wait while data is being loaded
+                    <img src={loading} alt="Loading......"/>
                 </div>}
 
             {stats && <div className="build-stats">

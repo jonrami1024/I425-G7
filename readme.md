@@ -6,16 +6,23 @@
 > To get calculated stats, do:
 > `/combinations?driver_id=1&body_id=1&tire_id=1&glider_id=1`
 
-## Setup (Lab 4)
+## Setup
 
+The project has two folders: `mk8api-api` (the FastAPI server) and `mk8api-spa` (the React site).
+
+**API** (in `mk8api-api`)
 1. `pip install -r requirements.txt`
 2. Copy `.env.example` to `.env` and put a secret key in it
    (make one with `python -c "import secrets; print(secrets.token_urlsafe(64))"`).
-3. `uvicorn main:app --reload`
-4. Log in with `POST /auth/login` and send the token as `Authorization: Bearer <jwt>`.
+3. `uvicorn main:app --reload` (runs at http://127.0.0.1:8000)
+
+**SPA** (in `mk8api-spa`, with the API running)
+1. `npm install`
+2. `npm run dev` (opens http://localhost:3000)
 
 Test logins: Toadsworth / TallyHoPassword (Admin), ProfessorEGadd / Poltergust3000 (User Manager),
 Starlow / HelloYello (Advanced User), Goomba / EliteTrio (Basic User).
+Authentication is turned off on the drivers and builds routes for Lab 5; sign-in comes in Lab 6.
 
 
 ## Team Responsibilities
@@ -26,7 +33,12 @@ Starlow / HelloYello (Advanced User), Goomba / EliteTrio (Basic User).
 - Created Logo
 
 #### Daniel Shin
-- k
+- Fixed issues found in review: the BuildStats.jsx file name (the build failed on case-sensitive systems), home page links changed to `<Link>`, empty sections and duplicate class names removed, lint errors fixed
+- Added the builds that use each character (GET /drivers/{driver_id}/builds) to the character detail page, with links to the stats and builds
+- Added the loading image and readable error messages to every page that loads data, and fixed the loading message disappearing too early in useAxios
+- Made the builds list match the characters list style
+- Updated the readme setup steps for the API and SPA folders
+- Took the screenshots and created the Lab 5 testing document
 
 #### Angel Avila
 - Worked on incorporating step 3 of lab 5

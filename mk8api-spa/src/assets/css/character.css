@@ -117,3 +117,20 @@
 .character-stats div {
     padding: 3px;
 }
+
+/* builds that use a character */
+.character-builds-table {
+    border-collapse: collapse;
+    min-width: 360px;
+}
+
+.character-builds-table th,
+.character-builds-table td {
+    border-bottom: 1px solid #d9e2ec;
+    padding: 6px 12px;
+    text-align: left;
+}
+
+.character-builds-table th {
+    background-color: #f0f4f8;
+}

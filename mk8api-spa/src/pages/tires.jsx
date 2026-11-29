@@ -5,13 +5,11 @@
  * Description:
  */
 
-import React from 'react';
-
 const Tires = () => {
     return (
          <>
             <section className="content-box">
-                <h2>Builds</h2>
+                <h2>Tires</h2>
                 <hr/>
                 <br/>
                 <p>
@@ -21,12 +19,6 @@ const Tires = () => {
                     game). <br/>
                 </p>
             </section>
-             <section>
-                 <h2> {/* Header */} </h2>
-                 <hr/>
-                 <br/>
-                 {/*  insert code here  */}
-             </section>
 
          </>
     );

@@ -28,10 +28,12 @@ const useAxios = (resourceURI) => {
                 setData(response.data);
             })
             .catch(err => {
-                setIsLoading(false);
+                // An aborted request is replaced by a newer one, so keep the loading state
                 if (axios.isCancel(err)) {
-                    // setError('Request aborted');
-                } else if (err.response) {
+                    return;
+                }
+                setIsLoading(false);
+                if (err.response) {
                     // Server responded with an error status
                     const data = err.response.data;
                     if (Array.isArray(data.detail)) {
