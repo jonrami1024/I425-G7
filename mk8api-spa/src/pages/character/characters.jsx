@@ -9,10 +9,12 @@ import {useState, useEffect} from 'react';
 import useAxios from '/src/hooks/useAxios';
 import loading from "/src/assets/img/loading.gif";
 import "/src/assets/css/character.css"
-import {NavLink, Outlet} from "react-router-dom";
+import {Link, Outlet, useParams} from "react-router-dom";
+import settings from "../../config/settings.jsx";
 
 const Characters = () => {
     const [subHeading, setSubHeading] = useState("All Characters");
+    const {driverId} = useParams();
 
     const { data: characters, error, isLoading, abort, getAll } = useAxios('drivers');
 
@@ -56,22 +58,34 @@ const Characters = () => {
                             Please wait while data is being loaded
                             <img src={loading} alt="Loading......"/>
                         </div>}
-
-                    {characters && <div className="character-container">
-                        <div className="character-list">
-                            {characters.map((character) => (
-                                <NavLink key={character.driver_id} to={`/characters/${character.driver_id}`}
-                                         className={({isActive}) =>
-                                             isActive ? "active" : ""}>
-                                    <span>&nbsp;</span>
-                                    <div>{character.name}</div>
-                                </NavLink>
-                            ))}
+                    {/* Made it grid view since the list is so long */}
+                    {driverId ? (
+                        <div className="character-container">
+                            <div className="character-item">
+                                <Outlet context={[subHeading, setSubHeading]} />
+                            </div>
                         </div>
-                        <div className="character-item">
-                            <Outlet context={[subHeading, setSubHeading]} />
-                        </div>
-                    </div>}
+                    ) : (
+                        characters && (
+                            <div className="character-grid">
+                                {characters.map((character) => (
+                                    <Link
+                                        key={character.driver_id}
+                                        to={`/characters/${character.driver_id}`}
+                                        className="character-card"
+                                    >
+                                        <div className="character-card-img">
+                                            <img
+                                                src={`${settings.baseApiUrl}/${settings.characterImageUrl}/${character.image_file}`}
+                                                alt={character.name}
+                                            />
+                                        </div>
+                                        <div className="character-card-name">{character.name}</div>
+                                    </Link>
+                                ))}
+                            </div>
+                        )
+                    )}
                 </div>
             </section>
 

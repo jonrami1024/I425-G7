@@ -10,12 +10,14 @@ import Layout from "../components/Layout";
 import Home from "../pages/home";
 import NoMatch from "../pages/nomatch";
 import CharacterRoutes from "./CharacterRoutes.jsx";
-import Karts from "../pages/karts.jsx"
-import Tires from "../pages/tires.jsx"
-import Gliders from "../pages/gliders.jsx";
+import KartRoutes from "./KartRoutes.jsx";
+import TireRoutes from "./TireRoutes.jsx";
+import GliderRoutes from "./GliderRoutes.jsx";
 import Buildcalculator from "../pages/buildcalculator.jsx";
 import BuildRoutes from "./BuildRoutes.jsx";
 import Submitbuild from "../pages/submitbuild.jsx";
+
+
 
 const AppRoutes = () => {
     return (
@@ -25,9 +27,9 @@ const AppRoutes = () => {
                     <Route index element={<Home/>}/>
                     <Route path="*" element={<NoMatch/>}/>
                     {CharacterRoutes()}
-                    <Route path="karts" element={<Karts/>}/>
-                    <Route path="Tires" element={<Tires/>}/>
-                    <Route path="Gliders" element={<Gliders/>}/>
+                    {KartRoutes()}
+                    {TireRoutes()}
+                    {GliderRoutes()}
                     <Route path="Buildcalculator" element={<Buildcalculator/>}/>
                     {BuildRoutes()}
                     <Route path="Submitbuild" element={<Submitbuild/>}/>

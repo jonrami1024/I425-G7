@@ -45,6 +45,9 @@ const Character = () => {
 
     return (
         <>
+            <div className="back-nav">
+                <Link to="/characters" className="back-button">&larr; Back to Characters</Link>
+            </div>
             {error && <div className="error-message">Sorry, the data could not be loaded: {error}</div>}
             {isLoading &&
                 <div className="image-loading">
