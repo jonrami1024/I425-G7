@@ -13,9 +13,10 @@ import CharacterRoutes from "./CharacterRoutes.jsx";
 import KartRoutes from "./KartRoutes.jsx";
 import TireRoutes from "./TireRoutes.jsx";
 import GliderRoutes from "./GliderRoutes.jsx";
-import Buildcalculator from "../pages/buildcalculator.jsx";
+import CalculatorRoutes from "./calculatorRoutes.jsx";
 import BuildRoutes from "./BuildRoutes.jsx";
 import Submitbuild from "../pages/submitbuild.jsx";
+import Unauthorized from "../pages/auth/unauthorized.jsx"
 
 
 
@@ -30,9 +31,10 @@ const AppRoutes = () => {
                     {KartRoutes()}
                     {TireRoutes()}
                     {GliderRoutes()}
-                    <Route path="Buildcalculator" element={<Buildcalculator/>}/>
+                    {CalculatorRoutes()}
                     {BuildRoutes()}
                     <Route path="Submitbuild" element={<Submitbuild/>}/>
+                    <Route path="unauthorized" element={<Unauthorized/>}/>
                 </Route>
             </Routes>
         </BrowserRouter>
