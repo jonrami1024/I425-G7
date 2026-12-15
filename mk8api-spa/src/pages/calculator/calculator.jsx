@@ -287,7 +287,7 @@ const Calculator = () => {
 
                                     {Object.entries(result.stats || {}).map(([statName, statData]) => {
                                         const label = statName.replace('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
-                                        const percentage = Math.min((statData.value / 6) * 100, 100);
+                                        const percentage = Math.min((statData.value / 10) * 100, 100);
 
                                         return (
                                             <div key={statName} className="calculator-stat-row">
@@ -304,12 +304,12 @@ const Calculator = () => {
                                                             width: `${percentage}%`
                                                         }}
                                                     />
-                                                    {[1, 2, 3, 4, 5].map((lvl) => (
+                                                    {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((lvl) => (
                                                         <div
                                                             key={lvl}
                                                             className="calculator-stat-divider"
                                                             style={{
-                                                                left: `${(lvl / 6) * 100}%`
+                                                                left: `${(lvl / 10) * 100}%`
                                                             }}
                                                         />
                                                     ))}

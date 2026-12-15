@@ -65,7 +65,11 @@ const Tire = () => {
                 <div className="character-info">
                     <div><strong>Name:</strong> {tire.name}</div>
                     <div><strong>Tire ID:</strong> {tire.tire_id}</div>
-
+                    <div><strong>Stats</strong>:
+                        <Link to={`stats`}>
+                            <span>&nbsp;</span>Click here to view tire's stats
+                        </Link>
+                    </div>
                     <div><strong>Builds</strong>:
                         <Link to={`builds`}>
                             <span>&nbsp;</span>Click here to view builds that use this tire

@@ -9,15 +9,17 @@ import React from 'react';
 import {Route} from 'react-router-dom';
 import Tires from "../pages/tires/tires.jsx";
 import Tire from "../pages/tires/tire.jsx";
-import CharacterBuilds from "../pages/character/CharacterBuilds.jsx";
+import TireBuilds from "../pages/tires/TireBuilds.jsx";
+import TireStats from "../pages/tires/TireStats.jsx";
 const TireRoutes = () => {
     return (
         <>
             <Route path="tires" element={<Tires/>}>
                 <Route index element={<p>Select a tire to view details.</p>}/>
                 <Route path=":tireId" element={<Tire/>}>
-
-                    <Route path="builds" element={<CharacterBuilds/>}/>
+                    <Route index element={<TireStats/>}/>
+                    <Route path="stats" element={<TireStats/>}/>
+                    <Route path="builds" element={<TireBuilds/>}/>
                 </Route>
             </Route>
         </>

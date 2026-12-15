@@ -65,7 +65,11 @@ const Glider = () => {
                 <div className="character-info">
                     <div><strong>Name:</strong> {glider.name}</div>
                     <div><strong>Glider ID:</strong> {glider.glider_id}</div>
-
+                    <div><strong>Stats</strong>:
+                        <Link to={`stats`}>
+                            <span>&nbsp;</span>Click here to view glider's stats
+                        </Link>
+                    </div>
                     <div><strong>Builds</strong>:
                         <Link to={`builds`}>
                             <span>&nbsp;</span>Click here to view builds that use this Glider

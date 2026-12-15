@@ -8,7 +8,8 @@
 import {Route} from 'react-router-dom';
 import Karts from "../pages/karts/karts.jsx";
 import Kart from "../pages/karts/kart.jsx";
-import CharacterBuilds from "../pages/character/CharacterBuilds.jsx";
+import KartBuilds from "../pages/karts/KartBuilds.jsx";
+import KartStats from "../pages/karts/KartStats.jsx";
 
 import React from 'react';
 
@@ -18,8 +19,9 @@ const KartRoutes = () => {
             <Route path="karts" element={<Karts/>}>
                 <Route index element={<p>Select a kart to view details.</p>}/>
                 <Route path=":kartId" element={<Kart/>}>
-
-                    <Route path="builds" element={<CharacterBuilds/>}/>
+                    <Route index element={<KartStats/>}/>
+                    <Route path="stats" element={<KartStats/>}/>
+                    <Route path="builds" element={<KartBuilds/>}/>
                 </Route>
             </Route>
         </>
