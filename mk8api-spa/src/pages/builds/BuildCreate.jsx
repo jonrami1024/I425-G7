@@ -25,7 +25,7 @@ const BuildCreate = () => {
     const [gliders, setGliders] = useState([]);
 
     const [formData, setFormData] = useState({
-        user_id: "",
+        user_id: "1",
         driver_id: "",
         body_id: "",
         tire_id: "",
