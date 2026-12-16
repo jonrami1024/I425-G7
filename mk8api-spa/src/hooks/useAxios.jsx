@@ -5,7 +5,7 @@ File: useAxios.jsx
 Description:
 */
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import axios from 'axios';
 import settings from "/src/config/settings.jsx";
 
@@ -30,6 +30,7 @@ const useAxios = (resourceURI) => {
             .catch(err => {
                 // An aborted request is replaced by a newer one, so keep the loading state
                 if (axios.isCancel(err)) {
+                    setIsLoading(false);
                     return;
                 }
                 setIsLoading(false);
@@ -74,14 +75,15 @@ const useAxios = (resourceURI) => {
         });
 
         handleResponse(promise);
+        return promise;
     };
 
     // Expose abort function
-    const abort = () => {
+    const abort = useCallback(() =>{
         if (abortController.current) {
             abortController.current.abort();
         }
-    };
+    }, []);
 
     // CRUD functions
     const getAll = (params = {}) => {
@@ -92,7 +94,17 @@ const useAxios = (resourceURI) => {
         return axiosRequest('GET', `${baseURI}/${id}`);
     };
 
-    return { data, error, isLoading, success, abort, getAll, get};
+    const create = (body) => {
+        return axiosRequest( 'POST', `${baseURI}/`, body);
+    };
+
+    const update = (body) => {
+        return axiosRequest('PUT', `${baseURI}/${body.build_id}`, body);
+    };
+    const deleteOne = (id) => {
+        return axiosRequest('DELETE', `${baseURI}/${id}`);
+    };
+    return { data, error, isLoading, success, abort, getAll, get, create, update, deleteOne};
 };
 
 export default useAxios;

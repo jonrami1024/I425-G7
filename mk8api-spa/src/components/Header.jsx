@@ -34,7 +34,7 @@ const Header = () => {
                             <NavLink to="/gliders" className={className}>Gliders</NavLink>
                             <NavLink to="/Buildcalculator" className={className}>Build Calculator</NavLink>
                             <NavLink to="/builds" className={className}>Builds</NavLink>
-                            <NavLink to="/Submitbuild" className={className}>Submit a Build</NavLink>
+                            {/*<NavLink to="/Submitbuild" className={className}>Submit a Build</NavLink>*/}
                         </Nav>
                     </Navbar.Collapse>
                 </Container>
