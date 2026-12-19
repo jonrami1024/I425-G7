@@ -58,12 +58,18 @@ const BuildCreate = () => {
                     axios.get(`${settings.baseApiUrl}/gliders/`)
                 ]);
 
+                const extractList = (data, key) => {
+                    if (Array.isArray(data)) return data;
+                    if (data && Array.isArray(data[key])) return data[key];
+                    return [];
+                };
+
                 const sortByName = (list) => [...(list || [])].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 
-                setDrivers(sortByName(driverRes.data));
-                setBodies(sortByName(bodyRes.data));
-                setTires(sortByName(tireRes.data));
-                setGliders(sortByName(gliderRes.data));
+                setDrivers(sortByName(extractList(driverRes.data, "drivers")));
+                setBodies(sortByName(extractList(bodyRes.data, "bodies")));
+                setTires(sortByName(extractList(tireRes.data, "tires")));
+                setGliders(sortByName(extractList(gliderRes.data, "gliders")));
             } catch (err) {
                 setMessage("Failed to load parts options: " + (err.response?.data?.detail || err.message));
             }

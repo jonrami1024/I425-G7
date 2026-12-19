@@ -44,13 +44,19 @@ const Calculator = () => {
                     axios.get(`${settings.baseApiUrl}/gliders/`)
                 ]);
 
+                const extractList = (data, key) => {
+                    if (Array.isArray(data)) return data;
+                    if (data && Array.isArray(data[key])) return data[key];
+                    return [];
+                };
+
                 const sortByName = (list) => [...(list || [])].sort((a, b) => (a.name || '').localeCompare(b.name || ''));
 
                 // sort by alphabetical
-                const sortedDrivers = sortByName(driverRes.data);
-                const sortedBodies = sortByName(bodyRes.data);
-                const sortedTires = sortByName(tireRes.data);
-                const sortedGliders = sortByName(gliderRes.data);
+                const sortedDrivers = sortByName(extractList(driverRes.data, 'drivers'));
+                const sortedBodies = sortByName(extractList(bodyRes.data, 'bodies'));
+                const sortedTires = sortByName(extractList(tireRes.data, 'tires'));
+                const sortedGliders = sortByName(extractList(gliderRes.data, 'gliders'));
 
                 setDrivers(sortedDrivers);
                 setBodies(sortedBodies);
