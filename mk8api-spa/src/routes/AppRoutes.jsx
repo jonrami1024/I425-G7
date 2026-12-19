@@ -17,6 +17,7 @@ import CalculatorRoutes from "./calculatorRoutes.jsx";
 import BuildRoutes from "./BuildRoutes.jsx";
 import Submitbuild from "../pages/submitbuild.jsx";
 import Unauthorized from "../pages/auth/unauthorized.jsx"
+import AuthRoutes from "./AuthRoutes.jsx";
 
 
 
@@ -33,6 +34,7 @@ const AppRoutes = () => {
                     {GliderRoutes()}
                     {CalculatorRoutes()}
                     {BuildRoutes()}
+                    {AuthRoutes()}
                     <Route path="Submitbuild" element={<Submitbuild/>}/>
                     <Route path="unauthorized" element={<Unauthorized/>}/>
                 </Route>

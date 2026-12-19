@@ -9,9 +9,11 @@
 import {NavLink} from "react-router-dom";
 import {Navbar, Nav, Container} from "react-bootstrap";
 import logo from "../assets/img/logo.png";
+import {useAuth} from "../hooks/useAuth.jsx";
 
 const Header = () => {
     const className = ({ isActive }) => isActive ? "nav-link active" : "nav-link";
+    const {isAuthed, user} = useAuth()
 
     return (
         <>
@@ -35,6 +37,14 @@ const Header = () => {
                             <NavLink to="/Buildcalculator" className={className}>Build Calculator</NavLink>
                             <NavLink to="/builds" className={className}>Builds</NavLink>
                             {/*<NavLink to="/Submitbuild" className={className}>Submit a Build</NavLink>*/}
+                            {isAuthed
+                                ? <NavLink to="/logout" className={className}>Sign out</NavLink>
+                                : <NavLink to="/login" className={className}>Sign in</NavLink>
+                            }
+                            {isAuthed && user
+                                ? <div className="navbar-name">Welcome {user.name}!</div>
+                                : ""
+                            }
                         </Nav>
                     </Navbar.Collapse>
                 </Container>
