@@ -2,8 +2,10 @@
 # Date: 10/3/2026
 # File: schemas.py
 # Description:
-from typing import Optional
+
 from pydantic import BaseModel, ConfigDict
+from api.builds.schemas import PaginationMeta
+
 
 class TireBase(BaseModel):
     tire_id: int
@@ -15,5 +17,11 @@ class TireBase(BaseModel):
         from_attributes=True
     )
 
+
 class TireRead(TireBase):
     pass
+
+
+class TirePage(BaseModel):
+    meta: PaginationMeta
+    tires: list[TireRead]

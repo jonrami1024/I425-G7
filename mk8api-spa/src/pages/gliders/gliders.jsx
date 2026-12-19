@@ -10,25 +10,35 @@ import {useState, useEffect} from 'react';
 import useAxios from '/src/hooks/useAxios';
 import loading from "/src/assets/img/loading.gif";
 import "/src/assets/css/character.css"
-import {Link, Outlet, useParams} from "react-router-dom";
+import {Link, Outlet, useParams, useSearchParams, useLocation} from "react-router-dom";
 import settings from "../../config/settings.jsx";
+import Pagination from "./pagination.jsx";
 
 const Gliders = () => {
     const [subHeading, setSubHeading] = useState("All Gliders");
     const {gliderId} = useParams();
 
-    const { data: gliders, error, isLoading, abort, getAll } = useAxios('gliders');
+    const [searchParams] = useSearchParams();
+    const location = useLocation();
+
+    const {data, error, isLoading, abort, getAll} = useAxios('gliders');
+    const {meta, gliders = []} = data ?? {};
 
     useEffect(() => {
-        getAll();
+        const params = Object.fromEntries(searchParams.entries());
 
-        // Abort request if component unmounts
+        if (Object.keys(params).length === 0) {
+            getAll();
+        } else {
+            getAll(params);
+        }
+
         return () => {
             abort();
         };
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [location.pathname, location.search]);
 
     return (
         <>
@@ -84,6 +94,7 @@ const Gliders = () => {
                             </div>
                         )
                     )}
+                    {meta && !gliderId && <Pagination meta={meta} />}
                 </div>
             </section>
 

@@ -10,25 +10,35 @@ import {useState, useEffect} from 'react';
 import useAxios from '/src/hooks/useAxios';
 import loading from "/src/assets/img/loading.gif";
 import "/src/assets/css/character.css"
-import {Link, Outlet, useParams} from "react-router-dom";
+import {Link, Outlet, useParams, useSearchParams, useLocation} from "react-router-dom";
 import settings from "../../config/settings.jsx";
+import Pagination from "./pagination.jsx";
 
 const Tires = () => {
     const [subHeading, setSubHeading] = useState("All Tires");
     const {tireId} = useParams();
 
-    const { data: tires, error, isLoading, abort, getAll } = useAxios('tires');
+    const [searchParams] = useSearchParams();
+    const location = useLocation();
+
+    const { data, error, isLoading, abort, getAll } = useAxios('tires');
+    const { meta, tires = [] } = data ?? {};
 
     useEffect(() => {
-        getAll();
+        const params = Object.fromEntries(searchParams.entries());
 
-        // Abort request if component unmounts
+        if (Object.keys(params).length === 0) {
+            getAll();
+        } else {
+            getAll(params);
+        }
+
         return () => {
             abort();
         };
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [location.pathname, location.search]);
 
     return (
         <>
@@ -57,32 +67,31 @@ const Tires = () => {
                         </div>}
                     {/* Made it grid view since the list is so long */}
                     {tireId ? (
-                        <div className="character-container">
-                            <div className="character-item">
-                                <Outlet context={[subHeading, setSubHeading]} />
-                            </div>
+            <div className="character-container">
+                <div className="character-item">
+                    <Outlet context={[subHeading, setSubHeading]} />
+                </div>
+            </div>
+        ) : (
+            <div className="character-grid">
+                {tires.map((tire) => (
+                    <Link
+                        key={tire.tire_id}
+                        to={`/tires/${tire.tire_id}${location.search}`}
+                        className="character-card"
+                    >
+                        <div className="character-card-img">
+                            <img
+                                src={`${settings.baseApiUrl}/${settings.kartImageURL}/${tire.image_file}`}
+                                alt={tire.name}
+                            />
                         </div>
-                    ) : (
-                        tires && (
-                            <div className="character-grid">
-                                {tires.map((tires) => (
-                                    <Link
-                                        key={tires.tire_id}
-                                        to={`/tires/${tires.tire_id}`}
-                                        className="character-card"
-                                    >
-                                        <div className="character-card-img">
-                                            <img
-                                                src={`${settings.baseApiUrl}/${settings.kartImageURL}/${tires.image_file}`}
-                                                alt={tires.name}
-                                            />
-                                        </div>
-                                        <div className="character-card-name">{tires.name}</div>
-                                    </Link>
-                                ))}
-                            </div>
-                        )
-                    )}
+                        <div className="character-card-name">{tire.name}</div>
+                    </Link>
+                ))}
+            </div>
+        )}
+                    {meta && !tireId && <Pagination meta={meta} />}
                 </div>
             </section>
 

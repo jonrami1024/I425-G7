@@ -2,8 +2,9 @@
 # Date: 10/3/2026
 # File: schemas.py
 # Description:
-from typing import Optional, TypedDict
+
 from pydantic import BaseModel, ConfigDict
+from api.builds.schemas import PaginationMeta
 
 
 class BodyBase(BaseModel):
@@ -14,8 +15,14 @@ class BodyBase(BaseModel):
     image_file: str
 
     model_config = ConfigDict(
-        from_attributes = True
+        from_attributes=True
     )
+
 
 class BodyRead(BodyBase):
     pass
+
+
+class BodyPage(BaseModel):
+    meta: PaginationMeta
+    bodies: list[BodyRead]

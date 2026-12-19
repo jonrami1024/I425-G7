@@ -3,10 +3,11 @@
 # File: routes.py
 # Description:
 
-from fastapi import APIRouter, Depends
-from typing import Annotated
+from fastapi import APIRouter, Depends, Query
+from typing import Annotated, Optional
+
 from api.dependencies import SessionDep, get_current_user, role_required, AdminDep, UserManagerDep, AdvancedUserDep, BasicUserDep
-from .schemas import TireRead
+from .schemas import TireRead, TirePage
 from .services import TireService
 from api.tireGroup.schemas import TireGroupRead
 from api.builds.schemas import BuildRead
@@ -22,9 +23,14 @@ def get_service(session: SessionDep) -> TireService:
 
 ServiceDep = Annotated[TireService, Depends(get_service)]
 
-@router.get("/", response_model=list[TireRead], summary="Get all tires")
-def get_tires(service: ServiceDep):
-    return service.fetch_tires()
+@router.get("/", response_model=TirePage, summary="Get all tires")
+def get_tires(
+    service: ServiceDep,
+    limit: Optional[int] = Query(default=None, ge=1),
+    offset: Optional[int] = Query(default=0, ge=0),
+    sort: Optional[str] = Query(default=None)
+):
+    return service.fetch_tires(limit=limit, offset=offset, sort=sort)
 
 @router.get("/{tire_id}", response_model=TireRead, summary="Get one tire")
 def get_tire(service: ServiceDep, tire_id: int):

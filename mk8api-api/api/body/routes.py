@@ -3,10 +3,10 @@
 # File: routes.py
 # Description:
 
-from fastapi import APIRouter, Depends
-from typing import Annotated
+from fastapi import APIRouter, Depends, Query
+from typing import Annotated, Optional
 from api.dependencies import SessionDep, get_current_user, role_required, AdminDep, UserManagerDep, AdvancedUserDep, BasicUserDep
-from .schemas import BodyRead
+from .schemas import BodyRead, BodyPage
 from .services import BodyService
 from api.bodyTypeGroup.schemas import BodyGroupRead
 from api.builds.schemas import BuildRead
@@ -20,10 +20,14 @@ router = APIRouter(
 def get_service(session: SessionDep) -> BodyService:
     return BodyService(session)
 ServiceDep = Annotated[BodyService, Depends(get_service)]
-
-@router.get("/", response_model=list[BodyRead], summary="Get all bodies")
-def get_Karts(service: ServiceDep):
-    return service.fetch_karts()
+@router.get("/", response_model=BodyPage, summary="Get all bodies")
+def get_Karts(
+    service: ServiceDep,
+    limit: Optional[int] = Query(default=None, ge=1),
+    offset: Optional[int] = Query(default=0, ge=0),
+    sort: Optional[str] = Query(default=None)
+):
+    return service.fetch_karts(limit=limit, offset=offset, sort=sort)
 
 @router.get("/{body_id}", response_model=BodyRead, summary="Get one body")
 def get_Kart(service: ServiceDep, body_id: int):
