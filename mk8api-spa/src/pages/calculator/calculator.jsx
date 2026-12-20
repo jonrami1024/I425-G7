@@ -12,6 +12,7 @@ import loadingImg from '/src/assets/img/loading.gif';
 import '/src/assets/css/character.css';
 import '/src/assets/css/calculator.css';
 import randomImg from '/src/assets/img/random.png'
+import { useAuth } from '../../hooks/useAuth';
 
 const Calculator = () => {
     // dropdown
@@ -32,16 +33,28 @@ const Calculator = () => {
     const [loadingStats, setLoadingStats] = useState(false);
     const [error, setError] = useState(null);
 
+    // auth
+    const { token } = useAuth();
+
     // fetch all
     useEffect(() => {
+        if (!token) return;
         const fetchOptions = async () => {
             try {
                 setLoadingOptions(true);
                 const [driverRes, bodyRes, tireRes, gliderRes] = await Promise.all([
-                    axios.get(`${settings.baseApiUrl}/drivers/`),
-                    axios.get(`${settings.baseApiUrl}/bodies/`),
-                    axios.get(`${settings.baseApiUrl}/tires/`),
-                    axios.get(`${settings.baseApiUrl}/gliders/`)
+                    axios.get(`${settings.baseApiUrl}/drivers/`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    }),
+                    axios.get(`${settings.baseApiUrl}/bodies/`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    }),
+                    axios.get(`${settings.baseApiUrl}/tires/`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    }),
+                    axios.get(`${settings.baseApiUrl}/gliders/`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    })
                 ]);
 
                 const extractList = (data, key) => {
@@ -75,11 +88,11 @@ const Calculator = () => {
         };
 
         fetchOptions();
-    }, []);
+    }, [token]);
 
     // Calculator
     useEffect(() => {
-        if (!selectedDriver || !selectedBody || !selectedTire || !selectedGlider) {
+        if (!token || !selectedDriver || !selectedBody || !selectedTire || !selectedGlider) {
             return;
         }
 
@@ -89,11 +102,15 @@ const Calculator = () => {
                 setError(null);
 
                 const response = await axios.get(`${settings.baseApiUrl}/combinations`, {
+
                     params: {
                         driver_id: selectedDriver,
                         body_id: selectedBody,
                         tire_id: selectedTire,
                         glider_id: selectedGlider
+                    },
+                    headers: {
+                        Authorization: `Bearer ${token}`
                     }
                 });
 
@@ -106,7 +123,7 @@ const Calculator = () => {
         };
 
         fetchCombinationStats();
-    }, [selectedDriver, selectedBody, selectedTire, selectedGlider]);
+    }, [token, selectedDriver, selectedBody, selectedTire, selectedGlider]);
 
     // images
     const currentDriver = drivers.find(d => String(d.driver_id) === String(selectedDriver));

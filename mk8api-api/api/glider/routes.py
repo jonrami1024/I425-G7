@@ -14,7 +14,7 @@ from api.builds.schemas import BuildRead
 router = APIRouter(
     prefix="/gliders",
     tags=["Gliders"],
-    # dependencies=[Depends(get_current_user)]
+    dependencies=[Depends(get_current_user)]
 )
 
 def get_service(session: SessionDep) -> GliderService:

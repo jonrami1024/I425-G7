@@ -12,6 +12,7 @@ import axios from "axios";
 import settings from "/src/config/settings.jsx";
 import useAxios from "/src/hooks/useAxios.jsx";
 import "/src/assets/css/build.css";
+import { useAuth } from "/src/hooks/useAuth.jsx";
 
 const BuildCreate = () => {
     const navigate = useNavigate();
@@ -19,13 +20,15 @@ const BuildCreate = () => {
     const setSubHeading = outletContext ? outletContext[1] : null;
     const [message, setMessage] = useState(null);
 
+    const { user, token } = useAuth();
+
     const [drivers, setDrivers] = useState([]);
     const [bodies, setBodies] = useState([]);
     const [tires, setTires] = useState([]);
     const [gliders, setGliders] = useState([]);
 
+
     const [formData, setFormData] = useState({
-        user_id: "1",
         driver_id: "",
         body_id: "",
         tire_id: "",
@@ -52,10 +55,18 @@ const BuildCreate = () => {
         const fetchOptions = async () => {
             try {
                 const [driverRes, bodyRes, tireRes, gliderRes] = await Promise.all([
-                    axios.get(`${settings.baseApiUrl}/drivers/`),
-                    axios.get(`${settings.baseApiUrl}/bodies/`),
-                    axios.get(`${settings.baseApiUrl}/tires/`),
-                    axios.get(`${settings.baseApiUrl}/gliders/`)
+                    axios.get(`${settings.baseApiUrl}/drivers/`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    }),
+                    axios.get(`${settings.baseApiUrl}/bodies/`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    }),
+                    axios.get(`${settings.baseApiUrl}/tires/`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    }),
+                    axios.get(`${settings.baseApiUrl}/gliders/`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    })
                 ]);
 
                 const extractList = (data, key) => {
@@ -75,8 +86,9 @@ const BuildCreate = () => {
             }
         };
 
+        if (!token) return;
         fetchOptions();
-    }, []);
+        }, [token]);
 
     // Handle errors and successful creation
     useEffect(() => {
@@ -100,8 +112,7 @@ const BuildCreate = () => {
 
         setFormData((prevData) => ({
             ...prevData,
-            [name]: name === "user_id" ||
-                    name === "driver_id" ||
+            [name]: name === "driver_id" ||
                     name === "body_id" ||
                     name === "tire_id" ||
                     name === "glider_id"
@@ -113,7 +124,21 @@ const BuildCreate = () => {
     // Handle the submit event
     const handleSubmit = (e) => {
         e.preventDefault();
-        create(formData);
+
+        // more troubleshooting
+        console.log("Submit clicked");
+        console.log("Current user:", user);
+        console.log("Form data:", formData);
+
+        if (!user?.user_id) {
+            setMessage("Unable to identify the logged-in user.");
+            return;
+        }
+
+        create({
+            ...formData,
+            user_id: user.user_id
+        });
     };
 
     // Handle the cancel event
@@ -130,18 +155,18 @@ const BuildCreate = () => {
             {message && <div className="error-message">{message}</div>}
 
             <form onSubmit={handleSubmit}>
-                <div className="build-form-group">
-                    <label>User ID:</label>
-                    <input
-                        type="number"
-                        name="user_id"
-                        className="build-form-input"
-                        placeholder="Enter User ID"
-                        value={formData.user_id}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
+                {/*<div className="build-form-group">*/}
+                {/*    <label>User ID:</label>*/}
+                {/*    <input*/}
+                {/*        type="number"*/}
+                {/*        name="user_id"*/}
+                {/*        className="build-form-input"*/}
+                {/*        placeholder="Enter User ID"*/}
+                {/*        value={formData.user_id}*/}
+                {/*        onChange={handleChange}*/}
+                {/*        required*/}
+                {/*    />*/}
+                {/*</div>*/}
 
                 <div className="build-form-group">
                     <label>Build Name:</label>

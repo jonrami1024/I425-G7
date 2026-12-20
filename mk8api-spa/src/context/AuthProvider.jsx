@@ -37,9 +37,17 @@ export const AuthProvider = ({children}) => {
             });
 
             const result = response.data;
+            console.log("Login user object:", result.user);
+            console.log("Login user_id:", result.user_id);
+            console.log("Complete login response:", result);
 
             // Save user and token
-            const userData = {id: result.user_id, name: result.user.name, role: result.user.role_id};
+            const userData = {
+                user_id: result.user.user_id,
+                name: result.user.username,
+                email: result.user.email,
+                role: result.user.role_id
+            };
             setUser(userData);
             setToken(result.jwt);
             localStorage.setItem("user", JSON.stringify(userData));
@@ -65,6 +73,7 @@ export const AuthProvider = ({children}) => {
         setError(null);
         setIsLoading(false)
         localStorage.removeItem("user");
+        localStorage.removeItem("token");
     };
        // register function
     const register = async (account, callback) => {

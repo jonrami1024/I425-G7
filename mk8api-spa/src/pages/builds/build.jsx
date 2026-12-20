@@ -12,13 +12,20 @@ import useAxios from '/src/hooks/useAxios';
 import loading from "/src/assets/img/loading.gif";
 import "/src/assets/css/build.css"
 import {useParams, useOutletContext, Outlet, useNavigate} from "react-router-dom";
+import { useAuth } from "../../hooks/useAuth";
 
 
 const Build = () => {
+    const { user, token } = useAuth();
+    const isAdmin = user && settings.RoleGroups.Admin.includes(user.role);
+    console.log("Current user:", user);
+    console.log("User role:", user?.role);
+    console.log("Is admin:", isAdmin);
     const [, setSubHeading, , setMessage] = useOutletContext();
     const {buildId} = useParams();
     const navigate = useNavigate();
 
+    const [username, setUsername] = useState("");
     const [parts, setParts] = useState({
         driver: null,
         body: null,
@@ -54,6 +61,38 @@ const Build = () => {
         };
     }, [build, setSubHeading]);
 
+    // Fetch creator username for the build
+    useEffect(() => {
+        if (!buildId) {
+            setUsername("");
+            return;
+        }
+
+        const controller = new AbortController();
+
+        const fetchUser = async () => {
+            try {
+                const res = await axios.get(`${settings.baseApiUrl}/builds/${buildId}/user`, {
+                    headers: token ? { Authorization: `Bearer ${token}` } : {},
+                    signal: controller.signal
+                });
+                if (res.data?.username) {
+                    setUsername(res.data.username);
+                }
+            } catch (err) {
+                if (!axios.isCancel(err)) {
+                    console.error("Error fetching build user:", err);
+                }
+            }
+        };
+
+        fetchUser();
+
+        return () => {
+            controller.abort();
+        };
+    }, [buildId, token]);
+
     // Fetch details/images for the parts used in the build
     useEffect(() => {
         if (!build?.driver_id || !build?.body_id || !build?.tire_id || !build?.glider_id) {
@@ -67,10 +106,22 @@ const Build = () => {
         const fetchParts = async () => {
             try {
                 const [driverRes, bodyRes, tireRes, gliderRes] = await Promise.all([
-                    axios.get(`${settings.baseApiUrl}/drivers/${build.driver_id}`, { signal: controller.signal }),
-                    axios.get(`${settings.baseApiUrl}/bodies/${build.body_id}`, { signal: controller.signal }),
-                    axios.get(`${settings.baseApiUrl}/tires/${build.tire_id}`, { signal: controller.signal }),
-                    axios.get(`${settings.baseApiUrl}/gliders/${build.glider_id}`, { signal: controller.signal })
+                    axios.get(`${settings.baseApiUrl}/drivers/${build.driver_id}`, {
+                        headers: { Authorization: `Bearer ${token}` },
+                        signal: controller.signal
+                    }),
+                    axios.get(`${settings.baseApiUrl}/bodies/${build.body_id}`, {
+                        headers: { Authorization: `Bearer ${token}` },
+                        signal: controller.signal
+                    }),
+                    axios.get(`${settings.baseApiUrl}/tires/${build.tire_id}`, {
+                        headers: { Authorization: `Bearer ${token}` },
+                        signal: controller.signal
+                    }),
+                    axios.get(`${settings.baseApiUrl}/gliders/${build.glider_id}`, {
+                        headers: { Authorization: `Bearer ${token}` },
+                        signal: controller.signal
+                    })
                 ]);
 
                 setParts({
@@ -93,7 +144,7 @@ const Build = () => {
         return () => {
             controller.abort();
         };
-    }, [build]);
+    }, [build, token]);
 
     return (
         <>
@@ -107,12 +158,27 @@ const Build = () => {
             {build && <div className="build-details">
                 <div className="build-info">
                     <div>
-                        <button className="build-btn-submit"  onClick={() => navigate(`/builds/${buildId}/edit`)}>Edit Build</button>
-                        <button className="button-danger" onClick={() => navigate(`/builds/${buildId}/delete`)}>Delete Build</button>
+                        {isAdmin && (
+                            <>
+                                <button
+                                    className="build-btn-submit"
+                                    onClick={() => navigate(`/builds/${buildId}/edit`)}
+                                >
+                                    Edit Build
+                                </button>
+
+                                <button
+                                    className="button-danger"
+                                    onClick={() => navigate(`/builds/${buildId}/delete`)}
+                                >
+                                    Delete Build
+                                </button>
+                            </>
+                        )}
                     </div>
                     <div><strong>Name:</strong> {build.build_name}</div>
                     <div><strong>Build ID:</strong> {build.build_id}</div>
-                    <div><strong>User ID:</strong> {build.user_id}</div>
+                    <div><strong>Username:</strong> {username || "Loading..."}</div>
                     <div><strong>Driver ID:</strong> {build.driver_id}</div>
                     <div><strong>Body ID:</strong> {build.body_id}</div>
                     <div><strong>Tire ID:</strong> {build.tire_id}</div>

@@ -24,6 +24,18 @@ const Builds = () => {
     const {meta, builds=[]} = data ?? {};
 
     useEffect(() => {
+
+        // Set message if redirected after editing, creating, or deleting
+        if (location.state?.message) {
+            setMessage(location.state.message);
+
+            // Clear the navigation state so the message doesn't reappear
+            navigate(location.pathname + location.search, {
+                replace: true,
+                state: null
+            });
+        }
+
         if (!searchParams.get("limit") || !searchParams.get("offset")) {
             setSearchParams({
                 limit: 10,
@@ -40,11 +52,6 @@ const Builds = () => {
         // Reset subheading on the main Builds page
         if (location.pathname === '/builds/' || location.pathname === '/builds') {
             setSubHeading("All Builds");
-        }
-
-        // Set message if redirected after editing, creating, or deleting
-        if (location.state?.message) {
-            setMessage(location.state.message);
         }
 
         // Abort request if component unmounts
@@ -79,7 +86,11 @@ const Builds = () => {
 
                 <div className="main-content container">
 
-                    {message && <div className="success-message">{message}</div>}
+                    {message && (
+                        <div className="success-message">
+                            {message}
+                        </div>
+                    )}
 
                     {error && <div className="error-message">
                         Sorry, the data could not be loaded: {error}

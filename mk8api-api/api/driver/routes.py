@@ -17,7 +17,7 @@ from typing import Annotated, Optional, Union
 router = APIRouter(
     prefix="/drivers",
     tags=["Drivers"],
-    #dependencies=[Depends(get_current_user)]
+    dependencies=[Depends(get_current_user)]
 )
 
 def get_service(session: SessionDep) -> DriverService:

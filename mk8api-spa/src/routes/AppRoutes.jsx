@@ -18,7 +18,8 @@ import BuildRoutes from "./BuildRoutes.jsx";
 import Submitbuild from "../pages/submitbuild.jsx";
 import Unauthorized from "../pages/auth/unauthorized.jsx"
 import AuthRoutes from "./AuthRoutes.jsx";
-
+import PrivateRoute from "./PrivateRoute.jsx"
+import settings from "../config/settings.jsx";
 
 
 const AppRoutes = () => {
@@ -28,12 +29,17 @@ const AppRoutes = () => {
                 <Route path="/" element={<Layout/>}>
                     <Route index element={<Home/>}/>
                     <Route path="*" element={<NoMatch/>}/>
-                    {CharacterRoutes()}
-                    {KartRoutes()}
-                    {TireRoutes()}
-                    {GliderRoutes()}
-                    {CalculatorRoutes()}
-                    {BuildRoutes()}
+                    {/* Protected API resource routes */}
+                    <Route element={<PrivateRoute roles={settings.RoleGroups.BasicUser} />}>
+                        {CharacterRoutes()}
+                        {KartRoutes()}
+                        {TireRoutes()}
+                        {GliderRoutes()}
+                        {CalculatorRoutes()}
+                        {BuildRoutes()}
+                    </Route>
+
+                    {/* Auth routes should be accessible to everyone */}
                     {AuthRoutes()}
                     <Route path="Submitbuild" element={<Submitbuild/>}/>
                     <Route path="unauthorized" element={<Unauthorized/>}/>

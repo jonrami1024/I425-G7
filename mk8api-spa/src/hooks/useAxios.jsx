@@ -8,6 +8,7 @@ Description:
 import { useState, useRef, useCallback } from 'react';
 import axios from 'axios';
 import settings from "/src/config/settings.jsx";
+import {useAuth} from "./useAuth.jsx";
 
 const useAxios = (resourceURI) => {
     const baseURI = `${settings.baseApiUrl}/${resourceURI}`;
@@ -15,6 +16,8 @@ const useAxios = (resourceURI) => {
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const {token} = useAuth();
+
 
      const abortController = useRef(null);
 
@@ -57,6 +60,7 @@ const useAxios = (resourceURI) => {
 
     // Generic request function
     const axiosRequest = (method, url, body = null, params={}) => {
+
         abortController.current = new AbortController();
         const signal = abortController.current.signal;
 
@@ -69,7 +73,8 @@ const useAxios = (resourceURI) => {
             params,
             headers: {
                 'Accept': 'application/json',
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                ...(token && { Authorization: `Bearer ${token}` })
             },
             signal: signal
         });

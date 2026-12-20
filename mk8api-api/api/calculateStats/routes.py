@@ -7,7 +7,7 @@ from .services import CalculateStatsService
 router = APIRouter(
     prefix="/combinations",
     tags=["Combinations"],
-    # dependencies=[Depends(get_current_user)]
+    dependencies=[Depends(get_current_user)]
 )
 
 def get_service(session: SessionDep) -> CalculateStatsService:

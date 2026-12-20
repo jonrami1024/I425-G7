@@ -15,7 +15,7 @@ from api.builds.schemas import BuildRead
 router = APIRouter(
     prefix="/tires",
     tags=["Tires"],
-    # dependencies=[Depends(get_current_user)]
+    dependencies=[Depends(get_current_user)]
 )
 
 def get_service(session: SessionDep) -> TireService:

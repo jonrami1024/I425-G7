@@ -24,6 +24,7 @@ const Login = () => {
     const isRegistered = location.state?.registered;
     const from = location.state?.from?.pathname || "/login";
     const {isLoading, error, isAuthed, login} = useAuth();
+    const redirectError = location.state?.error; // from PrivateRoute
 
     // verify a user's username and password
     const verifyAccount = (e) => {
@@ -46,7 +47,10 @@ const Login = () => {
             </div>
             <div className="main-content container">
                 <div className="auth-container">
-                    {error && <div className="message" style={{color: "red"}}>{error}</div>}
+                    {(error || redirectError) &&
+                        <div className="message" style={{color: "red"}}>
+                            {error || redirectError}
+                        </div>}
                     {isLoading && <div className="message image-loading">
                         Please wait while data is being loaded
                         <img src="/src/assets/img/loading.gif" alt="Loading ......"/>

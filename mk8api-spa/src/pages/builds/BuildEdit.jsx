@@ -1,22 +1,26 @@
 
-/**
+/*
  * Author: Jonathan Ramirez-Molina
  * Date: 12/15/2026
  * File: BuildEdit.jsx
  * Description: Edit an existing build
  */
 
-import {useState, useEffect} from "react";
-import {useNavigate, useOutletContext} from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import axios from "axios";
 import settings from "/src/config/settings.jsx";
 import useAxios from "/src/hooks/useAxios.jsx";
+import { useAuth } from "/src/hooks/useAuth.jsx";
 import "/src/assets/css/build.css";
 
 const BuildEdit = () => {
 
+    const { token } = useAuth();
+
     const navigate = useNavigate();
-    const {build, setSubHeading} = useOutletContext();
+    const { build, setSubHeading } = useOutletContext();
+
     console.log("Build being edited:", build);
 
     const [message, setMessage] = useState(null);
@@ -36,8 +40,9 @@ const BuildEdit = () => {
         build_name: build.build_name
     });
 
-    const {error, success, abort, update} = useAxios("builds");
+    const { error, success, abort, update } = useAxios("builds");
 
+    // Update subheading
     useEffect(() => {
         setSubHeading("Edit Build: " + build.build_name);
 
@@ -46,16 +51,24 @@ const BuildEdit = () => {
         };
     }, [build, setSubHeading]);
 
-
+    // Fetch parts options
     useEffect(() => {
+        if (!token) return;
+
         const fetchOptions = async () => {
             try {
+                const config = {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                };
+
                 const [driverRes, bodyRes, tireRes, gliderRes] =
                     await Promise.all([
-                        axios.get(`${settings.baseApiUrl}/drivers/`),
-                        axios.get(`${settings.baseApiUrl}/bodies/`),
-                        axios.get(`${settings.baseApiUrl}/tires/`),
-                        axios.get(`${settings.baseApiUrl}/gliders/`)
+                        axios.get(`${settings.baseApiUrl}/drivers/`, config),
+                        axios.get(`${settings.baseApiUrl}/bodies/`, config),
+                        axios.get(`${settings.baseApiUrl}/tires/`, config),
+                        axios.get(`${settings.baseApiUrl}/gliders/`, config)
                     ]);
 
                 const extractList = (data, key) => {
@@ -83,9 +96,9 @@ const BuildEdit = () => {
         };
 
         fetchOptions();
-    }, []);
+    }, [token]);
 
-    // error handling
+    // Error and success handling
     useEffect(() => {
         if (error) {
             setMessage("Error: " + error);
@@ -102,8 +115,9 @@ const BuildEdit = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [success, error]);
 
+    // Handle form changes
     const handleChange = (e) => {
-        const {name, value} = e.target;
+        const { name, value } = e.target;
 
         setFormData((prevData) => ({
             ...prevData,
@@ -117,12 +131,12 @@ const BuildEdit = () => {
         }));
     };
 
-
+    // Save build
     const handleSave = () => {
         update(formData);
     };
 
-
+    // Cancel editing
     const handleCancel = () => {
         setMessage(null);
         navigate(`/builds/${build.build_id}`);
