@@ -27,6 +27,19 @@ Authentication is turned off on the drivers and builds routes for Lab 5; sign-in
 
 ## Team Responsibilities
 
+## Lab 6
+#### Jonathan Ramirez-Molina
+- Added authentication
+- Added pagination to Characters, Karts, Tires, Gliders
+
+#### Daniel Shin
+- [Add]
+
+#### Angel Avila
+- [Add]
+
+### -----------------
+
 ## Lab 5
 #### Jonathan Ramirez-Molina
 - Created visual design, layout, header, footer, the application routes, navigation, and the not-found page
